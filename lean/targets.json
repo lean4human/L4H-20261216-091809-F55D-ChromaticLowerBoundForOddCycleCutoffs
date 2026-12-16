@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261216-091809-F55D-ChromaticLowerBoundForOddCycleCutoffs",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "7e1e79bf4c58cc075c51e38aebf83024633b421ede181d0d7eaa4333e94ad044",
+      "source": {
+        "revision": "34fc5d8e853c606393d77ae08572f97516e8d55e",
+        "path": "README.md",
+        "sha256": "706147913a27200f1cf4fb69c1a7ca1833bcbcd4b86324ecc95de56fd6e5ee17",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Problems and results in chromatic graph theory (1969), printed p. 30, equation (13), the chromatic-number inequality. The extremum is defined on printed p. 29.",
+        "prior_credit": "Paul Erdős proposed the lower estimate in equation (13), gave the matching power upper estimate in equation (12), and supplied the triangle-free lower estimate in equation (6). His 1959 paper gives earlier probabilistic estimates for short-cycle-free graphs."
+      },
+      "reading": {
+        "en": {
+          "statement": "Erdős gave the upper bound $g^{(2\\ell+1)}(n)<c_2 n^{1/(\\ell+1)}$ in equation (12) and proposed the following lower bound in equation (13). For each integer $\\ell\\ge1$, do there exist real constants $c_3,c_4>0$ and an integer $N\\ge2$, allowed to depend on $\\ell$, such that for every integer $n\\ge N$,\n\n$$g^{(2\\ell+1)}(n)>\\frac{c_4\\,n^{1/(\\ell+1)}}{(\\log n)^{c_3}}.$$",
+          "title": "Chromatic number lower bound for odd cycle-length cutoffs (Erdős Problem 626)",
+          "value": "The lower bound quantifies how many colors a graph can require when cycles up to a prescribed odd length are excluded. It asks how close the chromatic number can come to the known power upper bound with a loss bounded by a power of the logarithm."
+        },
+        "zh": {
+          "statement": "Erdős 在式（12）给出上界 $g^{(2\\ell+1)}(n)<c_2 n^{1/(\\ell+1)}$，并在式（13）提出如下下界。是否对每个整数 $\\ell\\ge1$，都存在可依赖于 $\\ell$ 的实常数 $c_3,c_4>0$ 和整数 $N\\ge2$，使得对每个整数 $n\\ge N$，都有\n\n$$g^{(2\\ell+1)}(n)>\\frac{c_4\\,n^{1/(\\ell+1)}}{(\\log n)^{c_3}}.$$",
+          "title": "禁止圈长上限为奇数时的最大色数下界（Erdős 第 626 题）",
+          "value": "这个下界刻画禁去指定奇数长度及以下的所有圈后，图仍能需要多少种颜色。它要求最大色数逼近已知的幂次上界，且相差至多一个对数幂因子。"
+        }
+      }
+    }
+  }
 }
