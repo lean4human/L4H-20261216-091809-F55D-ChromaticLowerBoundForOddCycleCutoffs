@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "最小截止长度 m=3 只禁三角形。m=5 时，C3、C4、C5 都排除，C6 可以出现。无圈图的扩展围长为无穷，对每个有限 m 都合格。",
+      "clause": "maximum-chromatic-number-under-cycle-cutoff",
+      "conclusion": "满足条件的图可达到的自然数色数构成有界非空集合，因此 sSup 取到最大值，给出的就是原文第 29 页 g 的括号上标版本。",
+      "definitions": "第 29 页定义使用顶点色数 χ(G)。chromaticNumber 在 Mathlib 中取扩展自然数值。由每个顶点用一种颜色，Fin n 上的值至多 n，故都是有限值。等式右侧的 c 由自然数嵌入扩展自然数。",
+      "dependencies": "固定 Mathlib 提交 56a005855ea17e0b0958f73ec801ae140b0a1679 的 Girth.lean 中有 le_egirth、egirth_eq_top 和 three_le_egirth。Coloring/Vertex.lean 定义最小合法着色色数，并给出 chromaticNumber_le_card。",
+      "hypotheses": "由 le_egirth 与简单圈至少有三条边，有限的 m < egirth 等价于没有长度从 3 到 m 的圈，包含长度恰为 m 的端点。条件同时适用于奇圈和偶圈，也适用于有弦的圈。",
+      "nonvacuity": "恰有 n 个顶点的无边图始终可用。当 n≥2 时它的色数是 1，一个边加孤立点也合格并达到色数 2。集合从而非空且有具体上界 n。",
+      "quantifiers": "固定正整数 n 与截止长度 m 后，所有恰有 n 个顶点的简单图都可以重新标号为 Fin n 上的图。对所有这些图中满足禁圈条件者取色数最大值。",
+      "scope_and_credit": "极值定义归 Paul Erdős，定位在 1969 年印刷第 29 页。该页分别定义避团和避短圈的极值，两个函数在三角形特例重合。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "ℓ=1 由式（6）与 g₃(n)=g⁽³⁾(n) 覆盖，可直接取 c₃=1 并选式（6）的正系数和充分大的阈值。n=N 也必须满足严格不等式。",
+      "clause": "positive-constants-and-tail-for-each-fixed-cutoff",
+      "conclusion": "一旦固定 ℓ，见证选定后给出式（13）从阈值开始的每个 n 的严格色数下界。依赖次序体现原段先固定禁圈长度、再估计 n 增长的用法。",
+      "definitions": "截止长度由自然数表达式 2ℓ+1 给出，遍历 3、5、7 等正奇数。阈值 N 表达 n 足够大，覆盖原文按固定禁圈长度讨论的渐近估计。",
+      "dependencies": "印刷第 29 页式（6），第 30 页式（8）至（13）按固定长度讨论渐近估计。N 的显式引入记录了这一解释。",
+      "hypotheses": "ℓ≥1 保证截止长度从 3 开始。任何有效的渐近阈值可以增至至少 2。于是 n>1 且 log n>0，所有实数幂底数及分母都合法。",
+      "nonvacuity": "每个 ℓ 都有无穷多个 n≥N。固定正 c₃ 和 c₄ 后，多项式增长超过对数幂，所以要求随 n 增长的色数，固定图色数无法满足。",
+      "quantifiers": "顺序为每个自然数 ℓ≥1，存在正实数 c₃、c₄ 及自然数 N≥2，再对所有自然数 n≥N 断言结论。三个见证可随固定的 ℓ 选择，在整个 n 的尾部通用。",
+      "scope_and_credit": "采用逐截止长度的渐近解释。原段未要求常数或起始阈值对所有 ℓ 一致。改取任意固定且大于 1 的对数底数时可以调整正系数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "例如 ℓ=2 的主幂为实数 1/3，而 ℓ=1 为 1/2。若文献给出同幂的非严格正系数下界，将系数减半即可得到所需的严格下界。",
+      "clause": "strict-real-power-lower-bound-with-logarithmic-loss",
+      "conclusion": "Lean 写作下界 < 最大色数，正是印刷第 30 页式（13）右支 g^(2ℓ+1)(n) > c₄ n^(1/(ℓ+1))/(log n)^c₃ 的方向和严格性。式（12）给出同主幂的上界。",
+      "definitions": "在 Lean 中 n 与 ℓ 均显式转成实数后参与幂式及除法。两个幂均使用实指数。分母是整个自然对数 Real.log(n) 的 c₃ 次幂，分子为 c₄ 乘 n 的 1/(ℓ+1) 次幂。",
+      "dependencies": "原文式（1）的 n≤α(G)χ(G) 使式（13）左支的独立数上界推出所录色数支。Mathlib 的 Pow ℝ ℝ 与 Real.log 支持实数幂和自然对数的解释。",
+      "hypotheses": "n≥2 保证实数底 n 和 log n 都为正。ℓ≥1 使 ℓ+1≥2。c₃>0 和 c₄>0 保证下界为严格正量，且误差由固定对数幂控制。",
+      "nonvacuity": "色数极值为有限自然数再嵌入实数，且正分母避免了除以零。两侧都是可比较的有限实数，严格号要求逐个 n 达到真实下界。",
+      "quantifiers": "每个固定 ℓ 的 c₃ 与 c₄ 作为指数和系数在所有 n≥N 上保持固定。极值本身允许达到最大值的图随 n 变化。",
+      "scope_and_credit": "Kim 1995 年的三角形 Ramsey 界用 t=⌈A√(n log n)⌉ 及足够大的固定 A 得到 α(G)<t，从而把 ℓ=1 的色数下界改进到常数乘 √(n/log n)。该特例、1959 年早期估计以及现代对数极限表述均未提供全称猜想的文献解答。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1df91aaff7ffb82082cd126bf34ee2f62e47d1543657830f080eead2accec945",
+  "repository": "lean4human/L4H-20261216-091809-F55D-ChromaticLowerBoundForOddCycleCutoffs",
+  "reviewer_operation": "site-review-uopM-hz89gfEBpAbhn5UPS3JTA6czpegAk5Vw_wL0sk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "固定 PDF 的第 3、4 个文件页分别是印刷第 29、30 页。图像核读确认 C_r 的范围为 3≤r≤2ℓ+1，且式（13）右侧的指数分子是数字 1。该段的短句 “will probably give” 与下一段的证明困难表明原版把一般情形作为猜想。式（13）左支给出独立数估计，原文式（1）使它蕴含右支，本题对应所录右支的色数问题。任意固定 ℓ 先选常数和起始规模，然后对每个足够大的 n 成立，足以给出该固定截止长度的原式。结合式（12），式（13）将 log g 控制在 log n/(ℓ+1) 与它相差至多 Oℓ(log log n) 的范围内，并推出 Bloom 和 Formal Conjectures 所记录的对数比极限。对于 a=1/(ℓ+1)，函数 n^a·exp(−√(log n)) 也具有对数比极限 a，却低于任意固定正系数乘 n^a/(log n)^c，说明极限欠缺原式所需的误差控制。管理引文中的 1969 年原文有 original-conjecture 及 Erdős 的归属。1959 年的其他强度界、Kim 1995 年的三角形特例、Bloom 索引及带占位符的 Formal Conjectures 声明均为背景。在已核引文及后续结果中未发现覆盖全称目标的证明或否证，管理详情无 written-proof 或 prior-solution 与此范围相符。",
+  "source_digest": "a48ec030eea11440cc3c33f434804c3533ed6b16e12a27171c311e5df725f4b7",
+  "target_id": "proposition"
+}

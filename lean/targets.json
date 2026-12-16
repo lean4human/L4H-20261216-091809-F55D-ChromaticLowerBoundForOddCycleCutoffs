@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "7e1e79bf4c58cc075c51e38aebf83024633b421ede181d0d7eaa4333e94ad044",
-      "source": {
-        "revision": "bcbab04ba660b96dccc90adad0980c76158e58b6",
-        "path": "README.md",
-        "sha256": "a48ec030eea11440cc3c33f434804c3533ed6b16e12a27171c311e5df725f4b7",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Problems and results in chromatic graph theory (1969), printed p. 30, equation (13), the chromatic-number inequality. The extremum is defined on printed p. 29.",
-        "prior_credit": "Paul Erdős proposed the lower estimate in equation (13), gave the matching power upper estimate in equation (12), and supplied the triangle-free lower estimate in equation (6). His 1959 paper gives earlier probabilistic estimates for short-cycle-free graphs."
-      },
       "reading": {
         "en": {
           "statement": "Erdős gave the upper bound $g^{(2\\ell+1)}(n)<c_2 n^{1/(\\ell+1)}$ in equation (12) and proposed the following lower bound in equation (13). For each integer $\\ell\\ge1$, do there exist real constants $c_3,c_4>0$ and an integer $N\\ge2$, allowed to depend on $\\ell$, such that for every integer $n\\ge N$,\n\n$$g^{(2\\ell+1)}(n)>\\frac{c_4\\,n^{1/(\\ell+1)}}{(\\log n)^{c_3}}.$$",
@@ -35,7 +23,43 @@
           "title": "禁止圈长上限为奇数时的最大色数下界（Erdős 第 626 题）",
           "value": "这个下界刻画禁去指定奇数长度及以下的所有圈后，图仍能需要多少种颜色。它要求最大色数逼近已知的幂次上界，且相差至多一个对数幂因子。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "最小截止长度为 3。n=0、1 在 N≥2 的阈值之外。无圈图扩展围长为无穷而合格，长度恰为截止值的圈被排除。",
+        "correspondence": {
+          "conclusion": "最大色数严格大于 c₄ 乘 n 的 1/(ℓ+1) 次幂，再除以自然对数的 c₃ 次幂。",
+          "correspondence": "Lean 将下界放在小于号左边，先转实数再运算，并把所有足够大的整数 n 写成显式阈值后的全称量化。KaTeX 0.19.1 验证中英文各 7 处题面公式、10 处假设公式。",
+          "definitions": "印刷第 29 页 g 的括号上标版本取恰有 n 个顶点、无长度 3 至 m 的圈的图的最大顶点色数。Lean 用 Fin n、egirth、chromaticNumber 和自然数 sSup 表达。",
+          "hypotheses": "整数 ℓ≥1 固定截止长度 2ℓ+1。两个正实常数和自然数阈值都可依赖于 ℓ，估计涵盖所有 n≥N≥2。",
+          "reviewer": "site-review-uopM-hz89gfEBpAbhn5UPS3JTA6czpegAk5Vw_wL0sk",
+          "scope": "审核范围是式（13）的色数支。式（12）、原文式（6）、Kim 的特例及现代对数极限用于交代上下文和已有进展。",
+          "source_statement": "Paul Erdős，1969 年《Problems and results in chromatic graph theory》，印刷第 30 页式（13）右支。原句所在段落以 “will probably give” 提出该界，并在下文提到证明的技术困难。"
+        },
+        "dependencies": "按固定 Mathlib 源码检查定义和类型，按冻结 README 与 Target.lean 核对数学语义。原文来源、管理引文和题库标签见同版证据。",
+        "domains": "n、ℓ、N 与图的可达到色数属于自然数。真正比较时色数转为实数。c₃、c₄ 及两个幂的指数均属于实数。",
+        "evidence": {
+          "audit_sha256": "b52002c89cca68d48044fff89eee64277a712113324e1ccfa77cfefd47db16e3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1df91aaff7ffb82082cd126bf34ee2f62e47d1543657830f080eead2accec945"
+        },
+        "nonvacuity": "无边图保证极值定义有输入，每个图可用 n 种颜色保证集合有上界。每个固定阈值都留下无穷多个待满足的 n。",
+        "preparer": "site-publication-bcbab04ba660b96dccc90adad0980c76158e58b6",
+        "reviewer": "site-review-uopM-hz89gfEBpAbhn5UPS3JTA6czpegAk5Vw_wL0sk",
+        "source_sha256": "a48ec030eea11440cc3c33f434804c3533ed6b16e12a27171c311e5df725f4b7",
+        "target_digest": "7e1e79bf4c58cc075c51e38aebf83024633b421ede181d0d7eaa4333e94ad044"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Problems and results in chromatic graph theory (1969), printed p. 30, equation (13), the chromatic-number inequality. The extremum is defined on printed p. 29.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős proposed the lower estimate in equation (13), gave the matching power upper estimate in equation (12), and supplied the triangle-free lower estimate in equation (6). His 1959 paper gives earlier probabilistic estimates for short-cycle-free graphs.",
+        "revision": "bcbab04ba660b96dccc90adad0980c76158e58b6",
+        "sha256": "a48ec030eea11440cc3c33f434804c3533ed6b16e12a27171c311e5df725f4b7"
+      },
+      "state": "ready",
+      "target_digest": "7e1e79bf4c58cc075c51e38aebf83024633b421ede181d0d7eaa4333e94ad044"
     }
   }
 }
